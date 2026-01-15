@@ -1,0 +1,55 @@
+[project]
+name = "fastapi-hitalent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.128.0",
+    "psycopg[binary]>=3.3.2",
+    "pytest>=9.0.2",
+    "python-dotenv>=1.2.1",
+    "requests>=2.32.5",
+    "sqlmodel>=0.0.31",
+]
+
+
+[tool.ruff]
+fix = true
+line-length = 120
+exclude = ["migrations", "*.html"]
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "I",
+  "UP",
+  "B",
+  "PERF",
+  "FIX002",
+  "PLE",
+  "PLW",
+  "F822",
+]
+ignore = [
+  "E501",
+  "D104",
+  "D100",
+]
+exclude = [".git", "__pycache__", "venv", ".venv"]
+
+[tool.ruff.lint.flake8-quotes]
+docstring-quotes = "double"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = false
+docstring-code-format = true
+
+[dependency-groups]
+dev = [
+    "alembic>=1.18.0",
+]
